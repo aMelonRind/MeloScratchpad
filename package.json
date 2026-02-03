@@ -1,5 +1,9 @@
 {
   "name": "melo-scratchpad",
+  "publisher": "MelonRind",
+  "repository": {
+    "url": "https://github.com/aMelonRind/MeloScratchpad"
+  },
   "displayName": "Melo Scratchpad",
   "description": "A plain-text scratchpad with sandboxed embedded JavaScript and inline math evaluation.",
   "version": "0.0.1",
