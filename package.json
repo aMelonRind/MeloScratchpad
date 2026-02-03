@@ -1,0 +1,73 @@
+{
+  "name": "melo-scratchpad",
+  "displayName": "Melo Scratchpad",
+  "description": "A plain-text scratchpad with sandboxed embedded JavaScript and inline math evaluation.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "javascript",
+    "math",
+    "notepad",
+    "notes",
+    "plain-text",
+    "sandbox",
+    "syntax-highlighting"
+  ],
+  "main": "./src/index",
+  "contributes": {
+    "languages": [
+      {
+        "id": "melosp",
+        "aliases": [
+          "Melo Scratchpad",
+          "melosp"
+        ],
+        "extensions": [
+          ".melosp"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "dark": "./melo.png",
+          "light": "./melo.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "melosp",
+        "scopeName": "source.melosp",
+        "path": "./syntaxes/melosp.tmLanguage.json"
+      }
+    ],
+    "colors": [
+      {
+        "id": "melosp.editor.embedjs.background",
+        "description": "The background color of embed js in Melo Scratchpad.",
+        "defaults": {
+          "dark": "#FFFF0008",
+          "light": "#FFFF0008"
+        }
+      },
+      {
+        "id": "melosp.editor.embedjs.result.background",
+        "description": "The background color of results in embed js in Melo Scratchpad.",
+        "defaults": {
+          "dark": "#00FF0008",
+          "light": "#00FF0008"
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "vm2": "^3.10.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "@types/vscode": "^1.100.0"
+  }
+}

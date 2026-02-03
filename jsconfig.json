@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+		"module": "node20",
+		"target": "ES2024",
+		"lib": ["ES2024"],
+		"strict": true,
+    "checkJs": true,
+    "types": [
+      "./src/types.d.ts"
+    ]
+  },
+  "exclude": ["node_modules"]
+}

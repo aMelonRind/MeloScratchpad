@@ -1,0 +1,124 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Melo Scratchpad",
+  "patterns": [
+    { "include": "#jscodeblock" },
+    { "include": "#jssnippet" },
+    { "include": "#comments" },
+
+    { "include": "#keywords" },
+    { "include": "#constant" },
+    { "include": "#backtickstrings" },
+    { "include": "#strings" },
+    { "include": "#arrows" },
+    { "include": "#url" },
+    { "include": "#functioncall" },
+    { "include": "#numbers" },
+    { "include": "#initwords" },
+    { "include": "#words" }
+  ],
+  "repository": {
+    "keywords": {
+      "name": "keyword.control.melosp",
+      "match": "\\b(if|while|for|return|the|of|to|is|not)\\b|:|\\?"
+    },
+    "constant": {
+      "name": "constant.language.melosp",
+      "match": "\\b(true|false|null|undefined|NaN|Infinity)\\b|:|\\?"
+    },
+    "strings": {
+      "name": "string.quoted.double.melosp",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.melosp",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "backtickstrings": {
+      "name": "string.quoted.other.melosp",
+      "begin": "(?<!`)`(?!`)",
+      "end": "(?<!`)`(?!`)",
+      "patterns": [
+        {
+          "name": "constant.character.escape.melosp",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "url": {
+      "name": "token.info-token.url.melosp",
+      "match": "\\bhttps?:\\/\\/[^\\s<>(){}\\[\\]]+"
+    },
+    "functioncall": {
+      "name": "entity.name.function.melosp",
+      "match": "\\b\\w+(?=\\()"
+    },
+    "arrows": {
+      "name": "storage.type.arrow.melosp",
+      "match": "<=>|<-|<=|=>|->"
+    },
+    "initwords": {
+      "name": "storage.type.java.initword.melosp",
+      "match": "\\b[A-Z][A-Za-z_]*\\b"
+    },
+    "words": {
+      "name": "variable.word.melosp",
+      "match": "\\b[A-Za-z_]+\\b"
+    },
+    "numbers": {
+      "name": "constant.numeric.melosp",
+      "patterns": [
+        {
+          "name": "constant.numeric.bit.melosp",
+          "match": "0b[01]+"
+        }, {
+          "name": "constant.numeric.hex.melosp",
+          "match": "0x[0-9a-fA-F]+"
+        }, {
+          "name": "constant.numeric.general.melosp",
+          "match": "((?<!\\d)-)?(?:0|[1-9]\\d*)(\\.\\d+)?([Ee]-?\\d+|[tbmkgTBMKG%])?"
+        }, {
+          "name": "constant.numeric.localized.melosp",
+          "match": "(?:(?<!\\d)-)?(?:0|[1-9]\\d?\\d?(?:,\\d\\d\\d)*)(?:\\.\\d+)?[tbmkgTBMKG]?"
+        }
+      ]
+    },
+    "comments": {
+      "name": "comment.line.double-dash.melosp",
+      "begin": "//",
+      "end": "$"
+    },
+    "jscodeblock": {
+      "name": "jscodeblock.melosp",
+      "begin": "^(```)(js)((?: (?:global|isolate|disable))*)( .*)?$",
+      "beginCaptures": {
+        "1": { "name": "string.quoted.triple.jscodeblock.melosp" },
+        "2": { "name": "keyword.control.jscodeblock.melosp" },
+        "3": { "name": "keyword.flags.jscodeblock.melosp" },
+        "4": { "name": "comment.line.double-slash.jscodeblock.melosp" }
+      },
+      "end": "^```",
+      "endCaptures": {
+        "0": { "name": "string.quoted.triple.jscodeblock.melosp" }
+      },
+      "patterns": [{ "include": "source.js" }]
+    },
+    "jssnippet": {
+      "name": "jssnippet.melosp",
+      "begin": "^(@js)((?: (?:global|isolate|disable))*)( .*)?$",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.jssnippet.melosp" },
+        "2": { "name": "keyword.flags.jssnippet.melosp" },
+        "3": { "name": "comment.line.double-slash.jscodeline1.melosp" }
+      },
+      "while": "^(?![\\s`@]|//).+$",
+      "whileCaptures": {
+        "0": { "patterns": [{ "include": "source.js" }] }
+      }
+    }
+  },
+  "scopeName": "source.melosp"
+}
